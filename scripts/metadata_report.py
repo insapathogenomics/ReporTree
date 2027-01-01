@@ -232,7 +232,7 @@ def partitions2metadata(partitions_name, partitions, mx_metadata, partitions2rep
 						elif val == "<":
 							c_filtered = c_filtered[c_filtered[col] < float(cond)]
 						elif val == "<=":
-							c_filtered = c_filtered[c_filtered[col] >= float(cond)]
+							c_filtered = c_filtered[c_filtered[col] <= float(cond)]
 						c_filtered[col] = c_filtered[col].astype(int)
 						c_filtered[col] = c_filtered[col].astype(str)
 
@@ -252,9 +252,6 @@ def partitions2metadata(partitions_name, partitions, mx_metadata, partitions2rep
 		new_metadata["date"] = new_metadata["date"].dt.strftime("%Y-%m-%d")
 		new_metadata["year"] = pandas.to_numeric(new_metadata["year"], errors="coerce").astype("Int64")
 		new_metadata["iso_year"] = pandas.to_numeric(new_metadata["iso_year"], errors="coerce").astype("Int64")
-		new_metadata["iso_week"] = pandas.to_numeric(new_metadata["iso_week"], errors="coerce").astype("Int64")
-	if "year_original" in new_metadata.columns:
-		new_metadata["year_original"] = pandas.to_numeric(new_metadata["year"], errors="coerce").astype("Int64")
 	return new_metadata, possible_subset
 
 
