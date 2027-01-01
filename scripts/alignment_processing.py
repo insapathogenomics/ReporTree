@@ -223,7 +223,7 @@ def filter_align(align, mx, filters, log):
 					elif val == "<":
 						mx = mx[mx[col] < float(cond)]
 					elif val == "<=":
-						mx = mx[mx[col] >= float(cond)]
+						mx = mx[mx[col] <= float(cond)]
 					mx[col] = mx[col].astype(int)
 					mx[col] = mx[col].astype(str)
 
